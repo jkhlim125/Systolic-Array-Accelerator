@@ -64,6 +64,13 @@ module dma_tb;
             wr(10'h210, b_addr); wr(10'h214, b_stride); wr(10'h218, kt);
             wr(10'h21c, 1);
             t0 = $time;
+            // Status must read busy on the first cycle after the write (no gap
+            // a fast CPU could fall into).
+            sel = 1; addr = 10'h200; #1;
+            if (!rdata[2]) begin
+                if (errors < 10) $display("[RACE] job %0d: dma_busy low right after the DMA start write", j);
+                errors = errors + 1;
+            end
             @(negedge clk); sel = 1; addr = 10'h200;
             while (rdata[2]) @(negedge clk);
             cycles_total = cycles_total + ($time - t0) / 10;
@@ -76,6 +83,18 @@ module dma_tb;
                 end
             end
             sel = 0;
+            // CPU-fed start right after a finished run: done must clear at once.
+            if (j % 10 == 0) begin
+                wr(10'h200, 1);
+                sel = 1; addr = 10'h200; #1;
+                if (rdata[1] || !rdata[0]) begin
+                    if (errors < 10) $display("[RACE] job %0d: status %b right after a start write (want busy, not done)", j, rdata[2:0]);
+                    errors = errors + 1;
+                end
+                @(negedge clk);
+                while (!rdata[1]) @(negedge clk);
+                sel = 0;
+            end
         end
         $display("SUMMARY dma jobs=%0d errors=%0d cycles=%0d", JOBS, errors, cycles_total);
         if (errors != 0) $fatal(1, "[FAIL] DMA test");

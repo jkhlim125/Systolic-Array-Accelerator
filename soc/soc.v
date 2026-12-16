@@ -142,11 +142,18 @@ module soc_core #(
     wire [31:0] dma_addr;
     assign dma_word = dma_addr[$clog2(RAM_WORDS)+1:2];
 
+`ifdef NO_ACCEL
+    // CPU-only SoC (S5 baseline clock): no accelerator, no DMA port.
+    assign accel_rdata = 32'd0;
+    assign dma_req     = 1'b0;
+    assign dma_addr    = 32'd0;
+`else
     accel_mmio #(.ARRAY_SIZE(ARRAY_SIZE), .DATA_WIDTH(DATA_WIDTH), .ACC_WIDTH(ACC_WIDTH)) accel (
         .clk(clk), .rst_n(rst_n), .sel(mem_valid && sel_accel), .we(|mem_wstrb),
         .addr(mem_addr[9:0]), .wdata(mem_wdata), .rdata(accel_rdata),
         .dma_req(dma_req), .dma_addr(dma_addr), .dma_rdata(dma_rdata)
     );
+`endif
 
     assign io_valid = mem_valid && sel_io && |mem_wstrb;
     assign io_addr  = mem_addr[3:0];

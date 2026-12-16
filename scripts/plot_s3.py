@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parent.parent
 rows = [json.loads(l) for l in open(ROOT / "results" / "soc" / "s3_results.jsonl")]
-MODE = {0: "CPU only", 1: "CPU feeds array", 2: "DMA feeds array"}
+MODE = {0: "CPU only\n(optimized C)", 1: "CPU feeds array", 2: "DMA feeds array"}
 PH = [("input", "input shift", "#9aa5b1"), ("layer1", "layer 1 (784x64)", "#1f5fa8"),
       ("requant", "bias/ReLU/requant", "#e0a030"), ("layer2", "layer 2 (64x12)", "#c4512b")]
 
@@ -38,7 +38,7 @@ ax.set_ylabel("cycles per image (PicoRV32 SoC, N=4)")
 ax.set_ylim(0, max(r["check"]["cycles_per_image"] for r in rows) * 1.18)
 ax.legend(fontsize=8, loc="upper right")
 ax.set_title("MNIST MLP 784-64-10 (8-bit) on the SoC: where the cycles go; "
-             "labels: cycles/image and speed-up vs CPU only", fontsize=10)
+             "labels: cycles/image and speed-up vs optimized CPU-only C", fontsize=10)
 ax.grid(axis="y", alpha=0.3)
 fig.tight_layout()
 out = ROOT / "results" / "soc" / "s3_bottleneck.png"

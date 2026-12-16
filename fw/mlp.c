@@ -18,13 +18,58 @@ static void puthex(uint32_t v) {
 }
 
 // Y[rows x cols] = X[rows x K] * W[K x cols]; row strides K, cols, cols.
+// CPU-only baseline, hand-optimized so the accelerator is not compared with a
+// weak loop: 2 rows x 4 columns of outputs stay in registers, and the 4
+// weights of one row are read with one 32-bit load. Columns left over when
+// cols % 4 != 0 (layer 2: 10) use the plain loop. Needs w 4-byte aligned.
+static inline int32_t sbyte(uint32_t v, int i) { return (int32_t)(v << (24 - 8 * i)) >> 24; }
+
 static void matmul_cpu(const int8_t *x, int rows, int K, const int8_t *w, int cols, int32_t *y) {
-    for (int r = 0; r < rows; r++)
-        for (int c = 0; c < cols; c++) {
-            int32_t acc = 0;
-            for (int k = 0; k < K; k++) acc += x[r * K + k] * w[k * cols + c];
-            y[r * cols + c] = acc;
+    int c4 = (cols & 3) == 0 ? cols : 0;
+    int ws = cols >> 2;                        // weight row stride in words
+    for (int r = 0; r < rows; r += 2) {
+        int two = r + 1 < rows;
+        const int8_t *x0 = x + r * K, *x1 = two ? x0 + K : x0;
+        if (!two) {                            // last (or only) row: 1 x 4 outputs
+            for (int c = 0; c < c4; c += 4) {
+                int32_t a0 = 0, a1 = 0, a2 = 0, a3 = 0;
+                const uint32_t *wp = (const uint32_t *)(w + c);
+                for (int k = 0; k < K; k++, wp += ws) {
+                    uint32_t v = *wp;
+                    int32_t p = x0[k];
+                    a0 += p * sbyte(v, 0); a1 += p * sbyte(v, 1); a2 += p * sbyte(v, 2); a3 += p * sbyte(v, 3);
+                }
+                int32_t *y0 = y + r * cols + c;
+                y0[0] = a0; y0[1] = a1; y0[2] = a2; y0[3] = a3;
+            }
+            for (int c = c4; c < cols; c++) {
+                int32_t a = 0;
+                for (int k = 0; k < K; k++) a += x0[k] * w[k * cols + c];
+                y[r * cols + c] = a;
+            }
+            continue;
         }
+        for (int c = 0; c < c4; c += 4) {
+            int32_t a0 = 0, a1 = 0, a2 = 0, a3 = 0, b0 = 0, b1 = 0, b2 = 0, b3 = 0;
+            const uint32_t *wp = (const uint32_t *)(w + c);
+            for (int k = 0; k < K; k++, wp += ws) {
+                uint32_t v = *wp;
+                int32_t p = x0[k], q = x1[k];
+                int32_t w0 = sbyte(v, 0), w1 = sbyte(v, 1), w2 = sbyte(v, 2), w3 = sbyte(v, 3);
+                a0 += p * w0; a1 += p * w1; a2 += p * w2; a3 += p * w3;
+                b0 += q * w0; b1 += q * w1; b2 += q * w2; b3 += q * w3;
+            }
+            int32_t *y0 = y + r * cols + c;
+            y0[0] = a0; y0[1] = a1; y0[2] = a2; y0[3] = a3;
+            if (two) { y0[cols] = b0; y0[cols + 1] = b1; y0[cols + 2] = b2; y0[cols + 3] = b3; }
+        }
+        for (int c = c4; c < cols; c++) {
+            int32_t a = 0, b = 0;
+            for (int k = 0; k < K; k++) { int32_t wv = w[k * cols + c]; a += x0[k] * wv; b += x1[k] * wv; }
+            y[r * cols + c] = a;
+            if (two) y[(r + 1) * cols + c] = b;
+        }
+    }
 }
 
 // Same product on the accelerator, N x N output tile at a time, K split into

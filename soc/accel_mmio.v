@@ -9,7 +9,9 @@
 //   0x204 A_ADDR, 0x208 A_STRIDE, 0x20c A_ROWS, 0x210 B_ADDR, 0x214 B_STRIDE,
 //   0x218 KTILES, 0x21c write 1: start a DMA job (see below)
 //   0x300 + 4*e  C element e (row-major), sign-extended to 32 bits
-// done is sticky: set when a run finishes, cleared by the next start.
+// done is sticky: set when a run finishes, cleared in the same cycle as the
+// start write. busy and dma_busy read 1 from the first cycle after their
+// start write, so status is never stale however soon the CPU polls.
 // The array latches A and B one cycle after start, so the CPU may write the
 // next tile while the current one runs.
 //
@@ -59,7 +61,7 @@ module accel_mmio #(
     reg                 dma_load, dma_keep, first_run;
     reg  [1:0]          settle;
     reg  [31:0]         a_base, b_base, cur;   // address pointers (adders only)
-    wire                dma_busy = (dstate != D_IDLE);
+    wire                dma_busy = (dstate != D_IDLE) || dma_go;
     wire                fetch_done = (fidx == 2*ARRAY_SIZE) && !rvalid;
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
@@ -93,7 +95,9 @@ module accel_mmio #(
                 start    <= 1'b1;
                 keep_acc <= dma_keep;
             end
-            if (start) done_flag <= 1'b0;
+            if (sel && we && addr[9:8] == 2'd2 && addr[7:2] == 6'd0 && wdata[0])
+                done_flag <= 1'b0;                 // CPU start write
+            else if (start) done_flag <= 1'b0;     // DMA start
             else if (done) done_flag <= 1'b1;
         end
     end
