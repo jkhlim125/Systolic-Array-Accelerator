@@ -20,6 +20,7 @@ p.add_argument("--model", type=Path, required=True)
 p.add_argument("--log", type=Path, required=True)
 p.add_argument("--start", type=int, default=0)
 p.add_argument("--json", type=Path)
+p.add_argument("--expect", type=int, help="number of images the run must report")
 a = p.parse_args()
 
 q = {k: (int(v) if v.ndim == 0 else v) for k, v in dict(np.load(a.model)).items()}
@@ -49,6 +50,9 @@ for line in a.log.read_text().splitlines():
         total = int(t[1], 16)
 
 n = len(img)
+if a.expect is not None and n != a.expect:
+    print(f"expected {a.expect} images, the log has {n}", file=sys.stderr)
+    sys.exit(1)
 idx = np.arange(a.start, a.start + n)
 logits, A1, H, _ = mlp.int_forward(q, xte[idx], return_hidden=True)
 errors = []

@@ -29,7 +29,9 @@ for mode in ${MODES:-0 1}; do
     t0=$(date +%s)
     $B/obj/Vsoc_tb +mem=$D/mem.hex > $D/out.txt 2>&1
     secs=$(( $(date +%s) - t0 ))
-    sum=$($PY soc/check_output.py --model $MODEL --log $D/out.txt | head -1)
+    sum=$($PY soc/check_output.py --model $MODEL --log $D/out.txt --expect $IMAGES) \
+      || { echo "check failed: mode $mode batch $batch" >&2; exit 1; }
+    sum=$(echo "$sum" | head -1)
     echo "{\"mode\": $mode, \"batch\": $batch, \"model\": \"$MODEL\", \"sim_seconds\": $secs, \"check\": $sum}" | tee -a $OUT
   done
 done

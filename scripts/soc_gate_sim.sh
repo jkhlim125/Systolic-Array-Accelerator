@@ -25,4 +25,4 @@ t0=$(date +%s)
 vvp -n $OUT/sim.vvp +mem=$OUT/mem.hex > $OUT/out.txt 2>&1 || true
 echo "gate sim $FAM: $(( $(date +%s) - t0 )) s"
 grep -aE "EXIT|Fatal|FATAL" $OUT/out.txt | head -3
-.venv/bin/python soc/check_output.py --model model/mlp_int8.npz --log $OUT/out.txt
+.venv/bin/python soc/check_output.py --model model/mlp_int8.npz --log $OUT/out.txt --expect $IMAGES

@@ -52,6 +52,8 @@ random_one:
 
 accum:
 	bash scripts/run_accum.sh
+	DW=8 ACC=26 bash scripts/run_accum.sh
+	DW=4 ACC=18 bash scripts/run_accum.sh
 
 dma:
 	@mkdir -p $(BUILD)/dma
