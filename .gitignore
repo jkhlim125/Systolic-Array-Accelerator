@@ -22,3 +22,5 @@ a.out
 
 # Regression build outputs
 build/
+runs/
+data/mnist/

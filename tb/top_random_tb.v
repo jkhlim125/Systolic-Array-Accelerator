@@ -33,7 +33,6 @@ module top_random_tb;
     wire done;
     wire c_valid;
     wire [N2*ACC_WIDTH-1:0] c_matrix_flat;
-    wire [2:0] dbg_state;
     wire [15:0] dbg_cycle;
 
     reg [DATA_WIDTH-1:0] a_mem [0:NUM_CASES*N2-1];
@@ -56,6 +55,27 @@ module top_random_tb;
     integer gap;
     integer k;
 
+`ifdef GATE
+    // Post-synthesis netlist of synth/core_synth.v (functional ports only).
+    core_synth dut (
+        .clk(clk),
+        .rst_n(rst_n),
+        .start(start),
+        .a_matrix_flat(a_matrix_flat),
+        .b_matrix_flat(b_matrix_flat),
+        .busy(busy),
+        .done(done),
+        .c_valid(c_valid),
+        .c_matrix_flat(c_matrix_flat)
+    );
+    // dbg_cycle is not visible in the netlist: count busy cycles here instead.
+    reg [15:0] busy_count;
+    always @(posedge clk) begin
+        if (start) busy_count <= 16'd0;
+        else if (busy) busy_count <= busy_count + 16'd1;
+    end
+    assign dbg_cycle = busy_count;
+`else
     top #(
         .ARRAY_SIZE(ARRAY_SIZE),
         .DATA_WIDTH(DATA_WIDTH),
@@ -70,7 +90,7 @@ module top_random_tb;
         .done(done),
         .c_valid(c_valid),
         .c_matrix_flat(c_matrix_flat),
-        .dbg_state(dbg_state),
+        .dbg_state(),
         .dbg_cycle(dbg_cycle),
         .dbg_stream_cycle(),
         .dbg_a_row_data_flat(),
@@ -81,6 +101,8 @@ module top_random_tb;
         .dbg_pe_mac_fire_flat(),
         .dbg_c_valid()
     );
+
+`endif
 
     initial begin
         clk = 1'b0;
