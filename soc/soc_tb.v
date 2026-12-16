@@ -30,6 +30,10 @@ module soc_tb;
         if (trap) $fatal(1, "CPU trap at cycle %0d, pc %08x, last mem addr %08x", cycles, dut.core.cpu.reg_pc, dut.core.mem_addr);
 `endif
         if (cycles >= MAX_CYCLES) $fatal(1, "cycle limit");
+`ifdef TRACE_ACCEL
+        // One line per array start, for the tile video: X <cycle> <keep_acc>
+        if (dut.core.accel.start) $display("X %0d %0d", cycles, dut.core.accel.keep_acc);
+`endif
     end
     initial begin
         repeat (10) @(posedge clk);
