@@ -1,0 +1,64 @@
+== 8-bit inputs (pixel >> 1)
+  epoch 1: val acc 0.9428
+  epoch 2: val acc 0.9556
+  epoch 3: val acc 0.9626
+  epoch 4: val acc 0.9684
+  epoch 5: val acc 0.9718
+  epoch 6: val acc 0.9744
+  epoch 7: val acc 0.9742
+  epoch 8: val acc 0.9748
+  epoch 9: val acc 0.9764
+  epoch 10: val acc 0.9744
+  epoch 1: val acc 0.9778 (QAT 8-bit)
+  epoch 2: val acc 0.9772 (QAT 8-bit)
+  epoch 3: val acc 0.9760 (QAT 8-bit)
+  fake-quant float vs integer model: max logit difference 0.0025 steps; 0 top-logit ties; classes differ on 0 non-tied images
+  float 0.9743  PTQ int 0.9738  QAT int 0.9740  accumulator needs 20 signed bits
+== 4-bit inputs (pixel >> 5)
+  epoch 1: val acc 0.9404
+  epoch 2: val acc 0.9556
+  epoch 3: val acc 0.9624
+  epoch 4: val acc 0.9678
+  epoch 5: val acc 0.9710
+  epoch 6: val acc 0.9736
+  epoch 7: val acc 0.9740
+  epoch 8: val acc 0.9736
+  epoch 9: val acc 0.9756
+  epoch 10: val acc 0.9738
+  epoch 1: val acc 0.9696 (QAT 4-bit)
+  epoch 2: val acc 0.9692 (QAT 4-bit)
+  epoch 3: val acc 0.9694 (QAT 4-bit)
+  fake-quant float vs integer model: max logit difference 0.0000 steps; 39 top-logit ties; classes differ on 0 non-tied images
+  float 0.9739  PTQ int 0.9553  QAT int 0.9652  accumulator needs 12 signed bits
+[
+ {
+  "bits": 8,
+  "float_acc": 0.9743,
+  "ptq_int_acc": 0.9738,
+  "qat_int_acc": 0.974,
+  "act_clip": 9.5751,
+  "requant_mult": 9603,
+  "acc_bits_needed_test": 20,
+  "fq_int_max_logit_diff_steps": 0.0025,
+  "int_top_logit_ties": 0,
+  "fq_int_class_differ_untied": 0,
+  "seed": 0,
+  "epochs": 10,
+  "qat_epochs": 3
+ },
+ {
+  "bits": 4,
+  "float_acc": 0.9739,
+  "ptq_int_acc": 0.9553,
+  "qat_int_acc": 0.9652,
+  "act_clip": 9.7018,
+  "requant_mult": 174024,
+  "acc_bits_needed_test": 12,
+  "fq_int_max_logit_diff_steps": 0.0,
+  "int_top_logit_ties": 39,
+  "fq_int_class_differ_untied": 0,
+  "seed": 0,
+  "epochs": 10,
+  "qat_epochs": 3
+ }
+]

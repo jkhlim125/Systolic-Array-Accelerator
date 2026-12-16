@@ -1,0 +1,32 @@
+[
+ {
+  "bits": 8,
+  "float_acc": 0.9743,
+  "ptq_int_acc": 0.9738,
+  "qat_int_acc": 0.974,
+  "act_clip": 9.5751,
+  "requant_mult": 9603,
+  "acc_bits_needed_test": 20,
+  "fq_int_max_logit_diff_steps": 0.0025,
+  "int_top_logit_ties": 0,
+  "fq_int_class_differ_untied": 0,
+  "seed": 0,
+  "epochs": 10,
+  "qat_epochs": 3
+ },
+ {
+  "bits": 4,
+  "float_acc": 0.9739,
+  "ptq_int_acc": 0.9553,
+  "qat_int_acc": 0.9652,
+  "act_clip": 9.7018,
+  "requant_mult": 174024,
+  "acc_bits_needed_test": 12,
+  "fq_int_max_logit_diff_steps": 0.0,
+  "int_top_logit_ties": 39,
+  "fq_int_class_differ_untied": 0,
+  "seed": 0,
+  "epochs": 10,
+  "qat_epochs": 3
+ }
+]
