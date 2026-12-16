@@ -1,0 +1,17 @@
+name: simulation
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Directed and random regression (N=2,4,8)
+        run: make test
+      - name: Mutation check
+        run: make mutants

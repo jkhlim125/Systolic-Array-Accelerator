@@ -19,3 +19,6 @@ a.out
 
 # Large raw logs / data dumps
 *.log
+
+# Regression build outputs
+build/

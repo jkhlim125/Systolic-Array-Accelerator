@@ -104,7 +104,7 @@ module systolic_array_tb;
             if (actual !== expected) begin
                 $display("[FAIL] PE(%0d,%0d) expected %0d, got %0d at time %0t",
                          row_idx, col_idx, expected, actual, $time);
-                $finish;
+                $fatal(1);
             end
         end
     endtask

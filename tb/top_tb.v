@@ -221,7 +221,7 @@ module top_tb;
                     if (actual_value !== c_expected_ref[row_idx][col_idx]) begin
                         $display("[FAIL] Mismatch at C[%0d][%0d]: expected %0d, got %0d",
                                  row_idx, col_idx, c_expected_ref[row_idx][col_idx], actual_value);
-                        $finish;
+                        $fatal(1);
                     end
                 end
             end
@@ -238,7 +238,7 @@ module top_tb;
 
             if (done !== 1'b1) begin
                 $display("[FAIL] Timed out waiting for done.");
-                $finish;
+                $fatal(1);
             end
         end
     endtask

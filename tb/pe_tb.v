@@ -80,7 +80,7 @@ module pe_tb;
             if (psum_out !== expected) begin
                 $display("[FAIL] %0s at time %0t: expected psum=%0d, got psum=%0d",
                          test_name, $time, expected, psum_out);
-                $finish;
+                $fatal(1);
             end else begin
                 $display("[PASS] %0s at time %0t: psum=%0d", test_name, $time, psum_out);
             end
