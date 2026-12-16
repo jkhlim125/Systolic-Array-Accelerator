@@ -1,6 +1,11 @@
-device,part,seed,lut,ff,dsp,bram,core_lut,core_ff,core_dsp,fmax_mhz,status,yosys,nextpnr,commit,log
-ecp5,25k,1,4587,3240,20,128,4787,3083,20,,does_not_fit,0.72+2,nextpnr-0.11.1-179-g2747fb63,4bea41f+dirty,runs/s5/ecp5/pnr_25k_s1.log
-ecp5,85k,1,4587,3240,20,128,4787,3083,20,63.98,ok,0.72+2,nextpnr-0.11.1-179-g2747fb63,4bea41f+dirty,runs/s5/ecp5/pnr_85k_s1.log
-ecp5,85k,2,4587,3240,20,128,4787,3083,20,59.69,ok,0.72+2,nextpnr-0.11.1-179-g2747fb63,4bea41f+dirty,runs/s5/ecp5/pnr_85k_s2.log
-ecp5,85k,3,4587,3240,20,128,4787,3083,20,64.43,ok,0.72+2,nextpnr-0.11.1-179-g2747fb63,4bea41f+dirty,runs/s5/ecp5/pnr_85k_s3.log
-ice40,up5k,1,6114,3247,20,516,4968,3084,20,,does_not_fit,0.72+2,nextpnr-0.11.1-179-g2747fb63,4bea41f+dirty,runs/s5/ice40/pnr_up5k_s1.log
+variant,device,part,seed,lut,pnr_lc,ff,dsp,bram,core_lut,core_ff,core_dsp,fmax_mhz,status,yosys,nextpnr,commit,log
+full,ecp5,25k,1,4560,6334,3240,20,128,4620,3083,20,,does_not_fit,0.72+2,nextpnr-0.11.1-179-g2747fb63,690af68,runs/s5/full/ecp5/pnr_25k_s1.log
+full,ecp5,85k,1,4560,6334,3240,20,128,4620,3083,20,62.41,ok,0.72+2,nextpnr-0.11.1-179-g2747fb63,690af68,runs/s5/full/ecp5/pnr_85k_s1.log
+full,ecp5,85k,2,4560,6334,3240,20,128,4620,3083,20,57.62,ok,0.72+2,nextpnr-0.11.1-179-g2747fb63,690af68,runs/s5/full/ecp5/pnr_85k_s2.log
+full,ecp5,85k,3,4560,6334,3240,20,128,4620,3083,20,59.42,ok,0.72+2,nextpnr-0.11.1-179-g2747fb63,690af68,runs/s5/full/ecp5/pnr_85k_s3.log
+full,ice40,up5k,1,6094,7740,3247,20,516,4987,3084,20,,does_not_fit,0.72+2,nextpnr-0.11.1-179-g2747fb63,690af68,runs/s5/full/ice40/pnr_up5k_s1.log
+cpu_only,ecp5,25k,1,1996,2734,753,4,64,1943,720,4,,does_not_fit,0.72+2,nextpnr-0.11.1-179-g2747fb63,690af68,runs/s5/cpu_only/ecp5/pnr_25k_s1.log
+cpu_only,ecp5,85k,1,1996,2734,753,4,64,1943,720,4,70.29,ok,0.72+2,nextpnr-0.11.1-179-g2747fb63,690af68,runs/s5/cpu_only/ecp5/pnr_85k_s1.log
+cpu_only,ecp5,85k,2,1996,2734,753,4,64,1943,720,4,71.63,ok,0.72+2,nextpnr-0.11.1-179-g2747fb63,690af68,runs/s5/cpu_only/ecp5/pnr_85k_s2.log
+cpu_only,ecp5,85k,3,1996,2734,753,4,64,1943,720,4,72.98,ok,0.72+2,nextpnr-0.11.1-179-g2747fb63,690af68,runs/s5/cpu_only/ecp5/pnr_85k_s3.log
+cpu_only,ice40,up5k,1,2939,3253,850,4,260,2301,727,4,,does_not_fit,0.72+2,nextpnr-0.11.1-179-g2747fb63,690af68,runs/s5/cpu_only/ice40/pnr_up5k_s1.log

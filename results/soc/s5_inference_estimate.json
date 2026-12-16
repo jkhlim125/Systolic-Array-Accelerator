@@ -1,74 +1,182 @@
 [
  {
+  "model": "mlp_int8",
   "mode": "cpu_only",
   "batch": 1,
-  "cycles_per_image": 2034894.8,
-  "fmax_mhz_ecp5_85f_median": 63.98,
-  "est_ms_per_image": 31.805,
-  "note": "estimate: simulated cycles / post-route Fmax (ECP5-85F, 3 seeds); not measured on a board"
+  "cycles_per_image": 1282978.8,
+  "soc_variant": "cpu_only",
+  "fmax_mhz_median": 71.63,
+  "fmax_mhz_range": [
+   70.29,
+   72.98
+  ],
+  "seeds": 3,
+  "est_ms_per_image": 17.911,
+  "note": "estimate: simulated cycles / post-route Fmax (ECP5-85F); not measured on a board"
  },
  {
+  "model": "mlp_int8",
   "mode": "cpu_only",
   "batch": 4,
-  "cycles_per_image": 2034610.5,
-  "fmax_mhz_ecp5_85f_median": 63.98,
-  "est_ms_per_image": 31.801,
-  "note": "estimate: simulated cycles / post-route Fmax (ECP5-85F, 3 seeds); not measured on a board"
+  "cycles_per_image": 989665.5,
+  "soc_variant": "cpu_only",
+  "fmax_mhz_median": 71.63,
+  "fmax_mhz_range": [
+   70.29,
+   72.98
+  ],
+  "seeds": 3,
+  "est_ms_per_image": 13.816,
+  "note": "estimate: simulated cycles / post-route Fmax (ECP5-85F); not measured on a board"
  },
  {
+  "model": "mlp_int8",
   "mode": "cpu_only",
   "batch": 16,
-  "cycles_per_image": 2034540.4,
-  "fmax_mhz_ecp5_85f_median": 63.98,
-  "est_ms_per_image": 31.8,
-  "note": "estimate: simulated cycles / post-route Fmax (ECP5-85F, 3 seeds); not measured on a board"
+  "cycles_per_image": 989510.3,
+  "soc_variant": "cpu_only",
+  "fmax_mhz_median": 71.63,
+  "fmax_mhz_range": [
+   70.29,
+   72.98
+  ],
+  "seeds": 3,
+  "est_ms_per_image": 13.814,
+  "note": "estimate: simulated cycles / post-route Fmax (ECP5-85F); not measured on a board"
  },
  {
+  "model": "mlp_int8",
   "mode": "cpu_fed",
   "batch": 1,
   "cycles_per_image": 1801614.8,
-  "fmax_mhz_ecp5_85f_median": 63.98,
-  "est_ms_per_image": 28.159,
-  "note": "estimate: simulated cycles / post-route Fmax (ECP5-85F, 3 seeds); not measured on a board"
+  "soc_variant": "full",
+  "fmax_mhz_median": 59.42,
+  "fmax_mhz_range": [
+   57.62,
+   62.41
+  ],
+  "seeds": 3,
+  "est_ms_per_image": 30.32,
+  "note": "estimate: simulated cycles / post-route Fmax (ECP5-85F); not measured on a board"
  },
  {
+  "model": "mlp_int8",
   "mode": "cpu_fed",
   "batch": 4,
   "cycles_per_image": 497831.8,
-  "fmax_mhz_ecp5_85f_median": 63.98,
-  "est_ms_per_image": 7.781,
-  "note": "estimate: simulated cycles / post-route Fmax (ECP5-85F, 3 seeds); not measured on a board"
+  "soc_variant": "full",
+  "fmax_mhz_median": 59.42,
+  "fmax_mhz_range": [
+   57.62,
+   62.41
+  ],
+  "seeds": 3,
+  "est_ms_per_image": 8.378,
+  "note": "estimate: simulated cycles / post-route Fmax (ECP5-85F); not measured on a board"
  },
  {
+  "model": "mlp_int8",
   "mode": "cpu_fed",
   "batch": 16,
   "cycles_per_image": 497665.1,
-  "fmax_mhz_ecp5_85f_median": 63.98,
-  "est_ms_per_image": 7.778,
-  "note": "estimate: simulated cycles / post-route Fmax (ECP5-85F, 3 seeds); not measured on a board"
+  "soc_variant": "full",
+  "fmax_mhz_median": 59.42,
+  "fmax_mhz_range": [
+   57.62,
+   62.41
+  ],
+  "seeds": 3,
+  "est_ms_per_image": 8.375,
+  "note": "estimate: simulated cycles / post-route Fmax (ECP5-85F); not measured on a board"
  },
  {
+  "model": "mlp_int8",
   "mode": "dma",
   "batch": 1,
   "cycles_per_image": 108406.8,
-  "fmax_mhz_ecp5_85f_median": 63.98,
-  "est_ms_per_image": 1.694,
-  "note": "estimate: simulated cycles / post-route Fmax (ECP5-85F, 3 seeds); not measured on a board"
+  "soc_variant": "full",
+  "fmax_mhz_median": 59.42,
+  "fmax_mhz_range": [
+   57.62,
+   62.41
+  ],
+  "seeds": 3,
+  "est_ms_per_image": 1.824,
+  "note": "estimate: simulated cycles / post-route Fmax (ECP5-85F); not measured on a board"
  },
  {
+  "model": "mlp_int8",
   "mode": "dma",
   "batch": 4,
   "cycles_per_image": 64811.5,
-  "fmax_mhz_ecp5_85f_median": 63.98,
-  "est_ms_per_image": 1.013,
-  "note": "estimate: simulated cycles / post-route Fmax (ECP5-85F, 3 seeds); not measured on a board"
+  "soc_variant": "full",
+  "fmax_mhz_median": 59.42,
+  "fmax_mhz_range": [
+   57.62,
+   62.41
+  ],
+  "seeds": 3,
+  "est_ms_per_image": 1.091,
+  "note": "estimate: simulated cycles / post-route Fmax (ECP5-85F); not measured on a board"
  },
  {
+  "model": "mlp_int8",
   "mode": "dma",
   "batch": 16,
   "cycles_per_image": 64641.1,
-  "fmax_mhz_ecp5_85f_median": 63.98,
-  "est_ms_per_image": 1.01,
-  "note": "estimate: simulated cycles / post-route Fmax (ECP5-85F, 3 seeds); not measured on a board"
+  "soc_variant": "full",
+  "fmax_mhz_median": 59.42,
+  "fmax_mhz_range": [
+   57.62,
+   62.41
+  ],
+  "seeds": 3,
+  "est_ms_per_image": 1.088,
+  "note": "estimate: simulated cycles / post-route Fmax (ECP5-85F); not measured on a board"
+ },
+ {
+  "model": "mlp_int4",
+  "mode": "cpu_only",
+  "batch": 4,
+  "cycles_per_image": 989663.2,
+  "soc_variant": "cpu_only",
+  "fmax_mhz_median": 71.63,
+  "fmax_mhz_range": [
+   70.29,
+   72.98
+  ],
+  "seeds": 3,
+  "est_ms_per_image": 13.816,
+  "note": "estimate: simulated cycles / post-route Fmax (ECP5-85F); not measured on a board"
+ },
+ {
+  "model": "mlp_int4",
+  "mode": "cpu_fed",
+  "batch": 4,
+  "cycles_per_image": 497829.4,
+  "soc_variant": "full",
+  "fmax_mhz_median": 59.42,
+  "fmax_mhz_range": [
+   57.62,
+   62.41
+  ],
+  "seeds": 3,
+  "est_ms_per_image": 8.378,
+  "note": "estimate: simulated cycles / post-route Fmax (ECP5-85F); not measured on a board"
+ },
+ {
+  "model": "mlp_int4",
+  "mode": "dma",
+  "batch": 4,
+  "cycles_per_image": 64809.2,
+  "soc_variant": "full",
+  "fmax_mhz_median": 59.42,
+  "fmax_mhz_range": [
+   57.62,
+   62.41
+  ],
+  "seeds": 3,
+  "est_ms_per_image": 1.091,
+  "note": "estimate: simulated cycles / post-route Fmax (ECP5-85F); not measured on a board"
  }
 ]
