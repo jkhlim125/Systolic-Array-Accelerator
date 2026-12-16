@@ -1,0 +1,6 @@
+device,part,seed,lut,ff,dsp,bram,core_lut,core_ff,core_dsp,fmax_mhz,status,yosys,nextpnr,commit,log
+ecp5,25k,1,4587,3240,20,128,4787,3083,20,,does_not_fit,0.72+2,nextpnr-0.11.1-179-g2747fb63,4bea41f+dirty,runs/s5/ecp5/pnr_25k_s1.log
+ecp5,85k,1,4587,3240,20,128,4787,3083,20,63.98,ok,0.72+2,nextpnr-0.11.1-179-g2747fb63,4bea41f+dirty,runs/s5/ecp5/pnr_85k_s1.log
+ecp5,85k,2,4587,3240,20,128,4787,3083,20,59.69,ok,0.72+2,nextpnr-0.11.1-179-g2747fb63,4bea41f+dirty,runs/s5/ecp5/pnr_85k_s2.log
+ecp5,85k,3,4587,3240,20,128,4787,3083,20,64.43,ok,0.72+2,nextpnr-0.11.1-179-g2747fb63,4bea41f+dirty,runs/s5/ecp5/pnr_85k_s3.log
+ice40,up5k,1,6114,3247,20,516,4968,3084,20,,does_not_fit,0.72+2,nextpnr-0.11.1-179-g2747fb63,4bea41f+dirty,runs/s5/ice40/pnr_up5k_s1.log

@@ -31,8 +31,12 @@ module soc #(
     wire [AW-1:0] ram_word, dma_word;
     wire [31:0]   ram_wdata, ram_rdata, dma_rdata;
 
+`ifdef GATE_CORE
+    soc_core core (   // synthesized netlist: parameters are already fixed
+`else
     soc_core #(.RAM_WORDS(RAM_WORDS), .ARRAY_SIZE(ARRAY_SIZE), .DATA_WIDTH(DATA_WIDTH),
                .ACC_WIDTH(ACC_WIDTH)) core (
+`endif
         .clk(clk), .rst_n(rst_n), .io_valid(io_valid), .io_addr(io_addr), .io_wdata(io_wdata),
         .io_rdata(io_rdata), .trap(trap),
         .ram_en(ram_en), .ram_wstrb(ram_wstrb), .ram_word(ram_word), .ram_wdata(ram_wdata),
