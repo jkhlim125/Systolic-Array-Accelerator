@@ -30,6 +30,7 @@ module core_synth #(
         .clk(clk),
         .rst_n(rst_n),
         .start(start),
+        .keep_acc(1'b0),   // S1 measured the clear-every-run core
         .a_matrix_flat(a_matrix_flat),
         .b_matrix_flat(b_matrix_flat),
         .busy(busy),

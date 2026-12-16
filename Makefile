@@ -1,6 +1,7 @@
 # Regression for the systolic array accelerator (Icarus Verilog + Python 3).
 #
-#   make test      original directed testbenches + random regression at N=2,4,8
+#   make test      directed testbenches, random regression at N=2,4,8,
+#                  accumulate-in-place test (scripts/run_accum.sh), DMA job test
 #   make random    random regression only
 #   make mutants   check that the random regression catches injected bugs
 #   make clean
@@ -21,9 +22,9 @@ ACC   ?= 24
 # gen_vectors.py adds 7 fixed edge cases to COUNT random ones.
 NCASES = $(shell expr $(COUNT) + 7)
 
-.PHONY: test random directed mutants clean
+.PHONY: test random directed mutants accum dma clean
 
-test: directed random
+test: directed random accum dma
 
 directed:
 	@mkdir -p $(BUILD)
@@ -48,6 +49,14 @@ random_one:
 	  tb/top_random_tb.v $(RTL)
 	$(VVP) -n $(BUILD)/top_random_n$(N).vvp \
 	  +a=$(BUILD)/vec_n$(N)/a.hex +b=$(BUILD)/vec_n$(N)/b.hex +c=$(BUILD)/vec_n$(N)/c.hex
+
+accum:
+	bash scripts/run_accum.sh
+
+dma:
+	@mkdir -p $(BUILD)/dma
+	$(IVERILOG) -g2012 -o $(BUILD)/dma/sim.vvp tb/dma_tb.v soc/accel_mmio.v $(RTL)
+	$(VVP) -n $(BUILD)/dma/sim.vvp
 
 mutants:
 	$(PYTHON) scripts/run_mutants.py

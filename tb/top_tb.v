@@ -56,6 +56,7 @@ module top_tb;
         .clk(clk),
         .rst_n(rst_n),
         .start(start),
+        .keep_acc(1'b0),
         .a_matrix_flat(a_matrix_flat),
         .b_matrix_flat(b_matrix_flat),
         .busy(busy),

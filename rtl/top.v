@@ -14,6 +14,7 @@ module top #(
     input clk,
     input rst_n,
     input start,
+    input keep_acc,   // 1: accumulate onto the previous run's result
     input [ARRAY_SIZE*ARRAY_SIZE*DATA_WIDTH-1:0] a_matrix_flat,
     input [ARRAY_SIZE*ARRAY_SIZE*DATA_WIDTH-1:0] b_matrix_flat,
     output busy,
@@ -68,6 +69,7 @@ module top #(
         .clk(clk),
         .rst_n(rst_n),
         .start(start),
+        .keep_acc(keep_acc),
         .busy(busy),
         .done(done),
         .load_en(ctrl_load_en),

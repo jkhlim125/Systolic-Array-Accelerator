@@ -12,6 +12,9 @@ module controller #(
     input clk,
     input rst_n,
     input start,
+    // keep_acc=1: do not clear the PE accumulators for this run, so a long
+    // dot product can be split into K-tiles that accumulate in place.
+    input keep_acc,
     output reg busy,
     output reg done,
     output reg load_en,
@@ -37,6 +40,7 @@ module controller #(
     localparam [15:0] DRAIN_CYCLES  = ARRAY_SIZE;
 
     reg [2:0] state_reg;
+    reg keep_acc_reg;
     reg [15:0] phase_count_reg;
 
     // Sequential FSM state progression.
@@ -44,13 +48,15 @@ module controller #(
         if (!rst_n) begin
             state_reg       <= IDLE;
             phase_count_reg <= 16'd0;
+            keep_acc_reg    <= 1'b0;
         end else begin
             case (state_reg)
                 IDLE: begin
                     phase_count_reg <= 16'd0;
 
                     if (start) begin
-                        state_reg <= LOAD;
+                        state_reg    <= LOAD;
+                        keep_acc_reg <= keep_acc;
                     end
                 end
 
@@ -129,7 +135,7 @@ module controller #(
             LOAD: begin
                 busy      = 1'b1;
                 load_en   = 1'b1;
-                clear_acc = 1'b1;
+                clear_acc = !keep_acc_reg;
             end
 
             STREAM: begin
