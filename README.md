@@ -11,7 +11,7 @@ A parameterized systolic array for matrix multiplication in Verilog, costed on F
 | S0 Verification | Self-checking random and edge-case regression at N = 2, 4, 8; mutation check | 508 runs per size match the reference; all 5 mutants caught; one product takes 3N + 1 cycles |
 | S1 FPGA cost | 48 configurations: N = 2–16, 8/4-bit, DSP on/off, ECP5-25F, ECP5-85F, iCE40 UP5K | Without DSP, 8-bit costs about 2.8× the logic cells of 4-bit; with DSP 1.3–1.4×. N = 16 fits only the ECP5-85F at 4-bit, DSP off |
 | S2 Model | MLP trained in NumPy, quantization-aware tuning, bit-exact integer model | MNIST test accuracy 97.40% (8-bit) and 96.52% (4-bit); float 97.43% |
-| S3–S4 SoC | PicoRV32 + 64 KB RAM + array; CPU-fed and DMA modes, batches 1/4/16 | Batch 4: CPU-fed 1.99×, DMA 15.3× faster than optimized C on the CPU; every output matches the integer model |
+| S3–S4 SoC | PicoRV32 + RAM + array; CPU-fed and DMA modes, batches 1/4/16 | Batch 4: CPU-fed 1.99×, DMA 15.3× faster than optimized C on the CPU; every output matches the integer model |
 | S5 Chip | Full SoC and CPU-only SoC through place-and-route, gate-level simulation | ECP5-85F: 6,334 logic cells, 59.4 MHz (CPU only: 2,734 cells, 71.6 MHz). Estimated 1.09 ms vs 13.8 ms per image at batch 4 |
 
 ### S1: cost of the array
@@ -70,7 +70,7 @@ In 600 cycles from the first layer-1 start, the CPU-fed array starts twice; with
 
 ![Full SoC placed on the ECP5-85F](results/synth/s5_placement.png)
 
-Neither SoC fits the ECP5-25F (too few RAM blocks) or the iCE40 UP5K. Dividing simulated cycles by each design's own Fmax gives, at batch 4, 13.8 ms per image on the CPU alone, 8.4 ms CPU-fed and 1.09 ms with DMA (12.7×; `results/soc/s5_inference_estimate.json`). These are estimates, not board measurements. Gate-level simulation of the synthesized netlists (ECP5 DSP off, iCE40 DSP on; 4 images, DMA mode) gave the same outputs and cycle counts as the RTL.
+The synthesized SoCs have 128 KB of RAM (firmware, weights and one batch); the DMA's second read port doubles the block RAMs to 128. RTL simulations use 512 KB so that 200 images fit in one run. Neither SoC fits the ECP5-25F (too few RAM blocks) or the iCE40 UP5K. Dividing simulated cycles by each design's own Fmax gives, at batch 4, 13.8 ms per image on the CPU alone, 8.4 ms CPU-fed and 1.09 ms with DMA (12.7×; `results/soc/s5_inference_estimate.json`). These are estimates, not board measurements. Gate-level simulation of the synthesized netlists (ECP5 DSP off, iCE40 DSP on; 4 images, DMA mode) gave the same outputs and cycle counts as the RTL.
 
 ## Layout
 
