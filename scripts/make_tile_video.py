@@ -20,7 +20,7 @@ from matplotlib.patches import Rectangle
 
 ROOT = Path(__file__).resolve().parent.parent
 L1_TILES, L1_K, L2_TILES, L2_K = 16, 196, 3, 16
-PHASES = [("input shift", "#9aa5b1"), ("layer 1", "#1f5fa8"), ("bias/ReLU/requant", "#e0a030"), ("layer 2", "#c4512b")]
+PHASES = [("input shift", "#8c8c8c"), ("layer 1", "#2b519c"), ("bias/ReLU/requant", "#b07d1a"), ("layer 2", "#a83825")]
 
 
 def load(mode):
@@ -54,8 +54,8 @@ for ax, (mode, name) in zip(axes, [(1, "CPU feeds the array"), (2, "DMA feeds th
     fills = []
     for i in range(L1_TILES + L2_TILES):
         x = i if i < L1_TILES else i + 1.5
-        ax.add_patch(Rectangle((x, 0), 0.9, 0.9, fc="#eef2f7", ec="#33475b", lw=0.8))
-        fills.append(ax.add_patch(Rectangle((x, 0), 0.9, 0, fc="#1f5fa8" if i < L1_TILES else "#c4512b", ec="none")))
+        ax.add_patch(Rectangle((x, 0), 0.9, 0.9, fc="#f3f3f3", ec="#0c0d12", lw=0.8))
+        fills.append(ax.add_patch(Rectangle((x, 0), 0.9, 0, fc="#2b519c" if i < L1_TILES else "#a83825", ec="none")))
     ax.text(7.5, 1.15, "layer 1: 16 output tiles x 196 K-tiles", ha="center", fontsize=8)
     ax.text(18.5, 1.15, "layer 2: 3 x 16", ha="center", fontsize=8)
     ax.text(-0.5, 1.45, name, fontsize=10, weight="bold")

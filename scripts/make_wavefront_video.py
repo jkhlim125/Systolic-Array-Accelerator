@@ -54,10 +54,10 @@ def draw(k):
     r, d = frames[k]
     for i in range(N * N):
         cells[i].set_facecolor(cmap(0.08 + 0.85 * d[i] / N))
-        outs[i].set_edgecolor("#c4512b" if r["fire"] >> i & 1 else "none")
+        outs[i].set_edgecolor("#a83825" if r["fire"] >> i & 1 else "none")
     for i in range(N):
-        avb[i].set_facecolor("#c4512b" if r["av"] >> i & 1 else "#eee")
-        bvb[i].set_facecolor("#c4512b" if r["bv"] >> i & 1 else "#eee")
+        avb[i].set_facecolor("#a83825" if r["av"] >> i & 1 else "#eee")
+        bvb[i].set_facecolor("#a83825" if r["bv"] >> i & 1 else "#eee")
     title.set_text(f"cycle {r['cyc']:2d}   {STATE[r['state']]}   "
                    f"PEs firing: {bin(r['fire']).count('1')}")
     return cells + outs + avb + bvb + [title]

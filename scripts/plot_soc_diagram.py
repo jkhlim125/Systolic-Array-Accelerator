@@ -46,7 +46,7 @@ arrow(25, 12, 41, 12, "port B: tile rows", color="#c4512b", dy=1.2)
 arrow(58, 37, 66, 37, "", both=True)
 arrow(58, 16, 66, 16, "", color="#c4512b")
 ax.text(50, 51.5, "PicoRV32 SoC with the systolic-array accelerator (N = 4)", ha="center", fontsize=11, weight="bold")
-ax.text(50, 0.8, "Dark: CPU-fed path.  Red: DMA path (S4).  Input shift, bias/ReLU/requantize "
+ax.text(50, 0.8, "Dark: CPU-fed path.  Red: DMA path.  Input shift, bias/ReLU/requantize "
         "and argmax stay on the CPU in every mode.", ha="center", fontsize=7.5, color="#555")
 fig.tight_layout()
 out = ROOT / "results" / "soc" / "soc_diagram.png"
