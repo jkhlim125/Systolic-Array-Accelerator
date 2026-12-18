@@ -38,6 +38,8 @@ For N = 16, 4-bit, DSP off, only placement seed 2 finished within the 60-minute 
 
 ![SoC block diagram](results/soc/soc_diagram.png)
 
+`results/video/classify.mp4`: the first 12 MNIST test images classified by the firmware in all three modes on one cycle axis (11 of 12 correct, same answers in every mode).
+
 Cycles per image, RTL simulation (Verilator) of the whole SoC, 200 test images per setting, 0 mismatches:
 
 | Mode | Batch 1 | Batch 4 | Batch 16 |
@@ -49,6 +51,10 @@ Cycles per image, RTL simulation (Verilator) of the whole SoC, 200 test images p
 The 4×4 array processes four images at once, one per row, so batch 1 uses a quarter of it. With the CPU feeding the array, 89% of the time is still layer 1. With DMA at batch 4, layer 1 drops to 28%; shifting the input pixels (48%) and requantizing (21%) on the CPU take most of the rest. The CPU-only baseline uses 2×4 register blocking and 32-bit weight loads; replacing a plain triple loop with it cut the DMA speed-up from 31× to 15×. The 4-bit model runs on the same SoC with the same cycle counts (`results/soc/s3_results_int4.jsonl`).
 
 ![Cycles per image by phase](results/soc/s3_bottleneck.png)
+
+![600 cycles of bus and array signals, CPU-fed vs DMA](results/soc/bus_waveform.png)
+
+In 600 cycles from the first layer-1 start, the CPU-fed array starts twice; with DMA it starts 35 times while the CPU only polls the status register.
 
 `results/video/tiles_cpufed_vs_dma.mp4` shows one batch in both modes on the same time axis; `results/video/wavefront_n8.mp4` shows one 8×8 product cycle by cycle.
 
@@ -62,6 +68,8 @@ The 4×4 array processes four images at once, one per row, so batch 1 uses a qua
 | RAM blocks | 128 | 64 |
 | Fmax, median (range) | 59.42 MHz (57.6–62.4) | 71.63 MHz (70.3–73.0) |
 
+![Full SoC placed on the ECP5-85F](results/synth/s5_placement.png)
+
 Neither SoC fits the ECP5-25F (too few RAM blocks) or the iCE40 UP5K. Dividing simulated cycles by each design's own Fmax gives, at batch 4, 13.8 ms per image on the CPU alone, 8.4 ms CPU-fed and 1.09 ms with DMA (12.7×; `results/soc/s5_inference_estimate.json`). These are estimates, not board measurements. Gate-level simulation of the synthesized netlists (ECP5 DSP off, iCE40 DSP on; 4 images, DMA mode) gave the same outputs and cycle counts as the RTL.
 
 ## Layout
@@ -74,7 +82,7 @@ model/      mlp_int8.npz, mlp_int4.npz, accuracy.json
 synth/      run_one.py (S1, one configuration), run_soc.sh (S5), wrappers for synthesis and place-and-route
 soc/        soc.v, accel_mmio.v (registers + DMA), soc_tb.v, make_mem.py, check_output.py, run_s3.sh
 fw/         firmware: start.S, hw.c, mlp.c (CPU-only, CPU-fed and DMA paths)
-scripts/    mutation check, gate-level runs, S5 estimate, plots, videos, export for the portfolio page
+scripts/    mutation check, gate-level runs, S5 estimate, plots, videos (run_classify_demo.sh, run_tile_trace.sh feed them), export for the portfolio page
 third_party/picorv32/   PicoRV32, unmodified (ISC licence, see the file header and SOURCE.txt)
 results/    CSV/JSON results, figures and videos used above
 ```
