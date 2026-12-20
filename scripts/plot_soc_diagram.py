@@ -39,9 +39,10 @@ for i in range(4):
         ax.add_patch(Rectangle((70 + j * 5.2, 14 + i * 4.6), 4, 3.6, fc="#1f5fa8", ec="white", alpha=0.85))
 
 arrow(14, 30, 14, 22, "bus", dx=-4, dy=0, both=True)
-arrow(25, 40, 41, 40, "CPU-fed: write A/B, start;\nread C", dy=1.2, both=True)
+arrow(25, 40, 41, 40, "", both=True)
+ax.text(31.5, 41.5, "CPU-fed:\nwrite A/B,\nstart, read C", ha="center", va="bottom", fontsize=7.5, color="#33475b")
 arrow(25, 34, 41, 20, "", color="#c4512b")
-ax.text(26, 17.5, "DMA job: addresses,\nstrides, 196 K-tiles", fontsize=7.5, color="#c4512b")
+ax.text(26, 17.5, "DMA job:\naddresses, strides,\n196 K-tiles", fontsize=7.5, color="#c4512b")
 arrow(25, 12, 41, 12, "port B: tile rows", color="#c4512b", dy=1.2)
 arrow(58, 37, 66, 37, "", both=True)
 arrow(58, 16, 66, 16, "", color="#c4512b")
